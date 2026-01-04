@@ -1,0 +1,55 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [Unreleased]
+
+- [2026-01-05 00:30] REFACTOR: Use cookies.txt file instead of environment variable (Files: src/server.py, src/client.py, README.md)
+  - 移除环境变量 DOUYIN_COOKIES 配置方式
+  - 改用项目根目录 cookies.txt 文件配置 Cookie
+  - 避免环境变量中特殊字符导致的解析问题
+  - 更新 README.md 配置说明和常见问题
+
+- [2026-01-05 00:25] DOCS: Rewrite README.md in Chinese with comprehensive documentation (Files: README.md)
+  - 完整的项目介绍和功能说明
+  - 8 个工具的详细参数文档和使用示例
+  - 技术实现说明（签名机制、Token 生成、请求参数）
+  - 常见问题解答
+  - 项目结构说明
+
+- [2026-01-05 00:20] FIX: Update test suite to use fixed test IDs, no skipping (Files: tests/test_all.py)
+  - Uses fixed video ID (7590719110745525567) and comment ID (7590992888545395462)
+  - All 8 tests run completely without skipping
+  - Extracts sec_user_id from video detail for user tests
+
+- [2026-01-05 00:15] FEAT: Add comprehensive test suite for all 8 tools (Files: tests/test_all.py, tests/__init__.py)
+  - Tests all MCP tools: check_login_status, search_videos, get_video_detail, get_video_comments, get_sub_comments, get_user_info, get_user_posts, get_homefeed
+  - Reports success/failure status for each tool
+
+- [2026-01-05 00:10] FIX: Update homefeed endpoint to use /aweme/v1/web/tab/feed/ (Files: src/client.py)
+  - Previous module/feed endpoint returned empty responses
+  - New tab/feed endpoint works correctly with signing
+
+- [2026-01-05 00:05] FIX: Update httpx proxy parameter for compatibility (Files: src/client.py)
+  - Changed from deprecated `proxies` dict to `proxy` string parameter
+
+- [2026-01-04 23:50] FIX: Reset JS context per call to prevent state corruption (Files: src/sign.py)
+  - Fixed issue where consecutive signing calls would return empty strings
+  - Now creates fresh V8 context for each signature generation
+
+- [2026-01-04 23:45] FEAT: Integrate local JavaScript signing, remove external sign service dependency (Files: src/sign.py, src/douyin.js, src/client.py, src/server.py, pyproject.toml, README.md)
+  - Added py_mini_racer for V8 JavaScript execution
+  - Created src/sign.py for local a_bogus signature generation
+  - Embedded douyin.js signing algorithm
+  - Removed SIGN_SRV_HOST and SIGN_SRV_PORT configuration
+  - Now only requires DOUYIN_COOKIES environment variable
+
+- [2026-01-04 23:30] FEAT: Initial implementation of Douyin MCP server with 8 tools (Files: src/server.py, src/client.py, src/models.py, src/token_manager.py, main.py, pyproject.toml)
+  - check_login_status: Check login status
+  - search_videos: Search videos by keyword
+  - get_video_detail: Get video details by ID
+  - get_video_comments: Get video comments
+  - get_sub_comments: Get comment replies
+  - get_user_info: Get user profile
+  - get_user_posts: Get user's videos
+  - get_homefeed: Get recommended videos
